@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="theme-color" content="#1a0800"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="Datta Peetham"/>
+<meta name="description" content="Sacred AI — Sri Avadhootha Datta Peetham"/>
+<title>Sri Avadhootha Datta Peetham AI</title>
+<link rel="manifest" href="data:application/manifest+json,{%22name%22:%22Sri%20Avadhootha%20Datta%20Peetham%20AI%22,%22short_name%22:%22Datta%20Peetham%22,%22start_url%22:%22.%22,%22display%22:%22standalone%22,%22background_color%22:%22%231a0800%22,%22theme_color%22:%22%231a0800%22,%22description%22:%22Sacred%20AI%20for%20Sanatana%20Dharma%20and%20Sri%20Avadhootha%20Datta%20Peetham%22,%22icons%22:[{%22src%22:%22https://img.icons8.com/color/192/om-symbol.png%22,%22sizes%22:%22192x192%22,%22type%22:%22image/png%22},{%22src%22:%22https://img.icons8.com/color/512/om-symbol.png%22,%22sizes%22:%22512x512%22,%22type%22:%22image/png%22}]}"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,400&family=Noto+Serif+Devanagari:wght@400;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#1a0800;--bg2:#0d0300;--maroon:#8B0000;--dmaroon:#5C0000;
+  --saffron:#FF6B00;--gold:#D4A017;--bgold:#FFD700;--cream:#FFF8E7;
+  --border:rgba(212,160,23,.26);--card:rgba(92,0,0,.42);--card2:rgba(44,8,0,.65);
+  --st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:var(--bg);font-family:'Crimson Pro',Georgia,serif;color:var(--cream)}
+body{display:flex;flex-direction:column}
+
+/* Background */
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse at 20% 10%,rgba(92,0,0,.35) 0%,transparent 55%),
+  radial-gradient(ellipse at 80% 85%,rgba(255,107,0,.07) 0%,transparent 50%),
+  linear-gradient(180deg,#1a0800 0%,#0d0300 100%)}
+body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:
+  radial-gradient(1px 1px at 8% 12%,rgba(255,215,0,.5),transparent),
+  radial-gradient(1px 1px at 25% 65%,rgba(255,215,0,.3),transparent),
+  radial-gradient(2px 2px at 55% 18%,rgba(255,165,0,.5),transparent),
+  radial-gradient(1px 1px at 78% 55%,rgba(255,215,0,.3),transparent),
+  radial-gradient(2px 2px at 40% 88%,rgba(255,215,0,.4),transparent),
+  radial-gradient(1px 1px at 90% 8%,rgba(255,215,0,.55),transparent),
+  radial-gradient(2px 2px at 66% 38%,rgba(255,165,0,.4),transparent),
+  radial-gradient(1px 1px at 14% 48%,rgba(255,215,0,.25),transparent)}
+
+#app{position:relative;z-index:1;display:flex;flex-direction:column;
+  height:100%;max-width:500px;margin:0 auto;width:100%}
+
+/* Top rainbow border */
+.top-border{height:3px;flex-shrink:0;
+  background:linear-gradient(90deg,transparent,var(--dmaroon),var(--gold),var(--saffron),var(--bgold),var(--saffron),var(--gold),var(--dmaroon),transparent)}
+
+/* Header */
+header{flex-shrink:0;padding:calc(var(--st) + 10px) 16px 10px;
+  background:linear-gradient(180deg,rgba(92,0,0,.78) 0%,rgba(44,8,0,.55) 100%);
+  border-bottom:1px solid var(--border);text-align:center;backdrop-filter:blur(12px)}
+.hr{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:7px}
+.om{font-family:'Noto Serif Devanagari',serif;font-size:28px;color:var(--bgold);
+  animation:omg 3s ease-in-out infinite}
+.om.r{animation-delay:1.5s}
+.ht{text-align:center}
+.hm{font-family:'Playfair Display',serif;font-size:clamp(13px,4vw,19px);font-weight:700;
+  color:var(--bgold);text-shadow:0 0 18px rgba(212,160,23,.5);letter-spacing:.4px}
+.hs{font-size:10px;color:rgba(255,215,0,.58);font-style:italic;letter-spacing:.5px;margin-top:2px}
+.badges{display:flex;flex-wrap:wrap;justify-content:center;gap:5px}
+.badge{background:rgba(92,0,0,.5);border:1px solid rgba(212,160,23,.28);border-radius:20px;
+  padding:2px 10px;font-size:10px;color:rgba(255,215,0,.82)}
+
+/* Content & tabs */
+#content{flex:1;overflow:hidden;position:relative}
+.panel{position:absolute;inset:0;overflow-y:auto;display:none;
+  scrollbar-width:thin;scrollbar-color:rgba(212,160,23,.3) transparent}
+.panel::-webkit-scrollbar{width:3px}
+.panel::-webkit-scrollbar-thumb{background:rgba(212,160,23,.3);border-radius:2px}
+.panel.active{display:block}
+
+nav{flex-shrink:0;display:flex;background:var(--bg2);
+  border-top:1px solid var(--border);padding-bottom:var(--sb)}
+.tbtn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:3px;padding:9px 4px 8px;cursor:pointer;background:none;border:none;
+  color:rgba(212,160,23,.38);font-family:'Crimson Pro',serif;font-size:10px;
+  letter-spacing:.4px;transition:color .2s}
+.tbtn .ti{font-size:22px;transition:transform .2s}
+.tbtn.active{color:var(--bgold)}
+.tbtn.active .ti{transform:scale(1.15)}
+
+/* Animations */
+@keyframes omg{0%,100%{text-shadow:0 0 10px var(--gold)}50%{text-shadow:0 0 26px var(--bgold),0 0 50px var(--gold)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bounce{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-6px);opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── CHAT ─────────────────── */
+#chat.active{display:flex;flex-direction:column}
+#msgs{flex:1;overflow-y:auto;padding:14px 14px 6px;
+  scrollbar-width:thin;scrollbar-color:rgba(212,160,23,.3) transparent}
+#msgs::-webkit-scrollbar{width:3px}
+#msgs::-webkit-scrollbar-thumb{background:rgba(212,160,23,.28);border-radius:2px}
+
+/* Welcome */
+.wc{display:flex;flex-direction:column;align-items:center;padding:14px 10px 20px;
+  animation:fadeUp .7s ease both}
+.wom{font-family:'Noto Serif Devanagari',serif;font-size:68px;color:var(--bgold);
+  text-shadow:0 0 28px var(--gold),0 0 55px rgba(212,160,23,.2);line-height:1;
+  margin-bottom:10px;animation:omg 4s ease-in-out infinite}
+.wt{font-family:'Playfair Display',serif;font-size:clamp(17px,5vw,24px);
+  color:var(--bgold);margin-bottom:6px}
+.wv{font-family:'Noto Serif Devanagari',serif;font-size:14px;
+  color:rgba(255,215,0,.7);font-style:italic;margin-bottom:2px;text-align:center}
+.wv2{font-size:12px;color:rgba(255,215,0,.52);font-style:italic;text-align:center}
+.wdiv{width:90px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  margin:13px auto}
+.wd{font-size:14px;color:rgba(245,230,200,.78);text-align:center;line-height:1.7;
+  max-width:390px;margin-bottom:18px}
+.wd b{color:var(--bgold)}
+.tg{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:400px}
+.tb{display:flex;align-items:center;gap:8px;background:rgba(92,0,0,.46);
+  border:1px solid rgba(212,160,23,.26);border-radius:11px;padding:10px 12px;
+  color:rgba(255,215,0,.88);font-family:'Crimson Pro',serif;font-size:13px;
+  cursor:pointer;text-align:left;transition:all .15s;border:none;
+  border:1px solid rgba(212,160,23,.26)}
+.tb:active{background:rgba(139,0,0,.62);transform:scale(.97)}
+.ti2{font-size:18px;flex-shrink:0}
+
+/* Messages */
+.mr{display:flex;gap:9px;margin-bottom:13px;align-items:flex-start;
+  animation:fadeUp .28s ease both}
+.mr.u{flex-direction:row-reverse}
+.av{width:33px;height:33px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-size:15px;flex-shrink:0}
+.av.a{background:linear-gradient(135deg,var(--dmaroon),var(--maroon));
+  border:1px solid rgba(212,160,23,.48)}
+.av.us{background:rgba(44,24,16,.8);border:1px solid rgba(212,160,23,.28)}
+.bub{max-width:80%;padding:11px 14px;border-radius:14px;font-size:15px;
+  line-height:1.75;border:1px solid}
+.bub.a{background:linear-gradient(135deg,rgba(92,0,0,.44),rgba(44,8,0,.6));
+  border-color:rgba(212,160,23,.23);border-top-left-radius:4px}
+.bub.u{background:linear-gradient(135deg,rgba(139,0,0,.54),rgba(92,0,0,.65));
+  border-color:rgba(212,160,23,.38);border-top-right-radius:4px}
+.dots{display:flex;gap:5px;padding:4px 2px;align-items:center}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--gold);
+  display:inline-block;animation:bounce 1.2s ease-in-out infinite}
+.dot:nth-child(2){animation-delay:.2s}.dot:nth-child(3){animation-delay:.4s}
+
+/* Input */
+.ciw{flex-shrink:0;padding:10px 14px calc(12px + var(--sb));
+  border-top:1px solid rgba(212,160,23,.18);
+  background:linear-gradient(180deg,rgba(44,8,0,.5),rgba(92,0,0,.34));
+  backdrop-filter:blur(10px)}
+.ib{display:flex;gap:8px;align-items:flex-end;background:rgba(13,3,0,.72);
+  border:1px solid rgba(212,160,23,.32);border-radius:14px;padding:9px 12px;
+  transition:border-color .2s}
+.ib:focus-within{border-color:rgba(212,160,23,.68)}
+#ci{flex:1;background:transparent;border:none;outline:none;color:var(--cream);
+  font-family:'Crimson Pro',serif;font-size:15px;resize:none;min-height:22px;
+  max-height:100px;overflow-y:auto;line-height:1.5}
+#ci::placeholder{color:rgba(212,160,23,.36);font-style:italic}
+.sb{width:38px;height:38px;border-radius:10px;border:none;cursor:pointer;flex-shrink:0;
+  background:linear-gradient(135deg,var(--maroon),#E85500);font-size:18px;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 8px rgba(139,0,0,.4);transition:transform .15s}
+.sb:active{transform:scale(.93)}
+.sb:disabled{opacity:.33;cursor:default}
+.cf{text-align:center;font-size:11px;color:rgba(212,160,23,.35);margin-top:7px;
+  font-style:italic;letter-spacing:.5px;font-family:'Noto Serif Devanagari',serif}
+
+/* ── SHLOKAS ──────────────── */
+#shlokas{padding:14px}
+.cs{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;margin-bottom:12px;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.cs::-webkit-scrollbar{display:none}
+.cc{padding:6px 14px;border-radius:20px;border:1px solid rgba(212,160,23,.28);
+  background:rgba(44,8,0,.5);color:rgba(255,215,0,.62);font-family:'Crimson Pro',serif;
+  font-size:13px;cursor:pointer;white-space:nowrap;transition:all .18s;flex-shrink:0}
+.cc.on{background:linear-gradient(135deg,var(--dmaroon),var(--maroon));
+  border-color:var(--gold);color:var(--bgold);font-weight:600}
+.sc{background:linear-gradient(135deg,rgba(92,0,0,.42),rgba(44,8,0,.6));
+  border:1px solid rgba(212,160,23,.23);border-radius:14px;padding:15px;
+  margin-bottom:11px;cursor:pointer;transition:border-color .18s}
+.sc.on{border-color:rgba(212,160,23,.52)}
+.sct{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.sca{background:rgba(139,0,0,.52);border:1px solid rgba(212,160,23,.28);
+  border-radius:8px;padding:2px 9px;font-size:10px;color:var(--gold)}
+.sar{color:var(--gold);font-size:11px;opacity:.65;transition:transform .2s}
+.sc.on .sar{transform:rotate(180deg)}
+.sn{font-family:'Playfair Display',serif;font-size:16px;color:var(--bgold)}
+.sb2{margin-top:13px;padding-top:12px;border-top:1px solid rgba(212,160,23,.18);
+  display:none;animation:fadeUp .22s ease both}
+.sc.on .sb2{display:block}
+.sl{font-size:10px;color:var(--gold);letter-spacing:1px;text-transform:uppercase;
+  opacity:.78;margin-bottom:5px}
+.ss{font-family:'Noto Serif Devanagari',serif;font-size:17px;color:var(--cream);
+  line-height:1.9;margin-bottom:11px;white-space:pre-line}
+.st{font-size:14px;color:rgba(255,248,231,.82);line-height:1.7;
+  font-style:italic;margin-bottom:11px;white-space:pre-line}
+.sm{font-size:14px;color:rgba(245,230,200,.78);line-height:1.7}
+.sdiv{height:1px;background:rgba(212,160,23,.18);margin:9px 0}
+.mc{background:rgba(92,0,0,.26);border:1px solid rgba(212,160,23,.18);
+  border-radius:14px;padding:18px;text-align:center;margin-bottom:10px}
+.mt{font-size:14px;color:rgba(255,248,231,.62);margin-bottom:5px}
+.ml{font-size:14px;color:var(--gold);font-weight:600;text-decoration:none}
+
+/* ── ABOUT ────────────────── */
+#about{padding:14px}
+.ic{background:linear-gradient(135deg,rgba(92,0,0,.5),rgba(44,8,0,.65));
+  border:1px solid rgba(212,160,23,.33);border-radius:16px;padding:22px;
+  text-align:center;margin-bottom:13px}
+.iom{font-family:'Noto Serif Devanagari',serif;font-size:54px;color:var(--bgold);
+  text-shadow:0 0 20px var(--gold);line-height:1;margin-bottom:8px;
+  animation:omg 4s ease-in-out infinite}
+.it{font-family:'Playfair Display',serif;font-size:21px;color:var(--bgold);margin-bottom:8px}
+.iv{font-size:13px;color:rgba(255,215,0,.68);font-style:italic;line-height:1.7}
+.gl{width:78px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  margin:12px auto}
+.is{font-size:12px;color:rgba(245,230,200,.52);font-style:italic}
+.ac{background:linear-gradient(135deg,rgba(92,0,0,.4),rgba(44,8,0,.6));
+  border:1px solid rgba(212,160,23,.22);border-radius:14px;padding:15px;
+  margin-bottom:11px;cursor:pointer;transition:border-color .18s}
+.ac.on{border-color:rgba(212,160,23,.52)}
+.ach{display:flex;align-items:center;gap:11px}
+.aci{font-size:25px;width:34px;text-align:center;flex-shrink:0}
+.act{flex:1}
+.actt{font-family:'Playfair Display',serif;font-size:14px;color:var(--bgold)}
+.acts{font-size:11px;color:rgba(255,215,0,.58);margin-top:2px;font-style:italic}
+.acar{color:var(--gold);font-size:11px;opacity:.62;transition:transform .2s;flex-shrink:0}
+.ac.on .acar{transform:rotate(180deg)}
+.acb{margin-top:12px;padding-top:12px;border-top:1px solid rgba(212,160,23,.18);
+  display:none;animation:fadeUp .22s ease both}
+.ac.on .acb{display:block}
+.ir{margin-bottom:9px}
+.il{font-size:10px;color:var(--gold);letter-spacing:1px;text-transform:uppercase;
+  opacity:.78;margin-bottom:3px}
+.iv2{font-size:14px;color:var(--cream);line-height:1.6}
+.ilnk{color:var(--gold);text-decoration:none;font-weight:600}
+.nc{background:linear-gradient(135deg,rgba(92,0,0,.38),rgba(44,8,0,.58));
+  border:1px solid rgba(212,160,23,.22);border-radius:14px;padding:16px;margin-bottom:13px}
+.nt{font-family:'Playfair Display',serif;font-size:16px;color:var(--bgold);margin-bottom:3px}
+.ns{font-size:12px;color:rgba(255,215,0,.58);font-style:italic}
+.rr{margin-bottom:8px}
+.rn{font-size:13px;font-weight:600;color:var(--gold);margin-bottom:2px}
+.rd{font-size:13px;color:rgba(245,230,200,.76);line-height:1.5}
+.af{text-align:center;padding:16px 0 24px}
+.afom{font-size:18px;color:rgba(212,160,23,.62);font-style:italic;margin-bottom:8px;
+  font-family:'Noto Serif Devanagari',serif}
+.afl{display:block;font-size:14px;color:var(--gold);font-weight:600;
+  text-decoration:none;margin-bottom:8px}
+.afj{font-size:16px;color:rgba(255,215,0,.6)}
+
+/* ── API KEY MODAL ────────── */
+#modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;
+  justify-content:center;background:rgba(0,0,0,.88);backdrop-filter:blur(8px);padding:22px}
+#modal.gone{display:none}
+.mbox{background:linear-gradient(135deg,rgba(92,0,0,.88),rgba(44,8,0,.96));
+  border:1px solid rgba(212,160,23,.42);border-radius:20px;padding:28px 22px;
+  max-width:350px;width:100%;text-align:center;
+  box-shadow:0 20px 60px rgba(0,0,0,.8)}
+.mom{font-family:'Noto Serif Devanagari',serif;font-size:50px;color:var(--bgold);
+  text-shadow:0 0 22px var(--gold);margin-bottom:10px}
+.mt2{font-family:'Playfair Display',serif;font-size:20px;color:var(--bgold);margin-bottom:8px}
+.md{font-size:14px;color:rgba(245,230,200,.72);line-height:1.75;margin-bottom:18px}
+.mlink{color:var(--gold);font-weight:600}
+.mi{width:100%;background:rgba(13,3,0,.82);border:1px solid rgba(212,160,23,.38);
+  border-radius:10px;padding:13px 14px;color:var(--cream);font-size:14px;
+  font-family:'Crimson Pro',serif;outline:none;margin-bottom:13px;transition:border-color .2s}
+.mi:focus{border-color:rgba(212,160,23,.8)}
+.mb{width:100%;background:linear-gradient(135deg,var(--maroon),#E85500);border:none;
+  border-radius:12px;padding:13px;color:var(--cream);font-family:'Playfair Display',serif;
+  font-size:16px;cursor:pointer;box-shadow:0 4px 16px rgba(139,0,0,.5);
+  transition:transform .15s}
+.mb:active{transform:scale(.97)}
+.msk{display:block;margin-top:12px;font-size:12px;color:rgba(212,160,23,.48);
+  cursor:pointer;text-decoration:underline}
+</style>
+</head>
+<body>
+
+<!-- API KEY MODAL -->
+<div id="modal">
+  <div class="mbox">
+    <div class="mom">ॐ</div>
+    <div class="mt2">Jai Gurudatta! 🙏</div>
+    <p class="md">
+      Enter your free Anthropic API key to activate the AI.<br><br>
+      Get it at <a class="mlink" href="https://console.anthropic.com" target="_blank">console.anthropic.com</a>
+      <br><br><small style="color:rgba(212,160,23,.45)">Saved only on this device.</small>
+    </p>
+    <input class="mi" id="ki" type="password" placeholder="sk-ant-api03-…"/>
+    <button class="mb" onclick="saveKey()">🪷 Enter the Sacred Peetham</button>
+    <span class="msk" onclick="closeModal()">I already set it up — Continue</span>
+  </div>
+</div>
+
+<div id="app">
+  <div class="top-border"></div>
+
+  <header>
+    <div class="hr">
+      <span class="om">ॐ</span>
+      <div class="ht">
+        <div class="hm">Sri Avadhootha Datta Peetham</div>
+        <div class="hs">Sanatana Dharma AI • Nada Yoga • Datta Parampara</div>
+      </div>
+      <span class="om r">ॐ</span>
+    </div>
+    <div class="badges">
+      <span class="badge">🙏 Sri Ganapati Sachidananda Swamiji</span>
+      <span class="badge">🙏 Sri Datta Vijayananda Teertha Swamiji</span>
+    </div>
+  </header>
+
+  <div id="content">
+
+    <!-- CHAT -->
+    <div id="chat" class="panel active">
+      <div id="msgs">
+        <div class="wc" id="ws">
+          <div class="wom">ॐ</div>
+          <div class="wt">Jai Gurudatta! 🙏</div>
+          <div class="wv">ॐ श्री दत्ताय नमः</div>
+          <div class="wv2">"Guru Brahma, Guru Vishnu, Guru Devo Maheshwara"</div>
+          <div class="wdiv"></div>
+          <p class="wd">Welcome to the sacred portal of <b>Sri Avadhootha Datta Peetham</b>. Ask anything about Appaji, Sri Datta Vijayananda Teertha Swamiji, Sanatana Dharma, shlokas, bhajans & Nada Yoga.</p>
+          <div class="tg">
+            <button class="tb" onclick="ask('Tell me about Parama Pujya Sri Ganapati Sachidananda Swamiji — his life, mission and divine qualities')"><span class="ti2">🙏</span>Who is Appaji?</button>
+            <button class="tb" onclick="ask('Tell me about Sri Avadhootha Datta Peetham — its history and significance')"><span class="ti2">🏛️</span>Datta Peetham</button>
+            <button class="tb" onclick="ask('Share the main Dattatreya shlokas and stotrams with their meanings')"><span class="ti2">📿</span>Dattatreya Mantras</button>
+            <button class="tb" onclick="ask('Share famous bhajans composed by Sri Ganapati Sachidananda Swamiji')"><span class="ti2">🎵</span>Bhajans by Appaji</button>
+            <button class="tb" onclick="ask('Explain the core principles and philosophy of Sanatana Dharma')"><span class="ti2">🕉️</span>Sanatana Dharma</button>
+            <button class="tb" onclick="ask('Tell me about Sri Datta Vijayananda Teertha Swamiji')"><span class="ti2">🌟</span>Sri Datta Vijayananda</button>
+            <button class="tb" onclick="ask('Explain Nada Yoga and Raga Chikitsa as taught by Appaji')"><span class="ti2">🎶</span>Nada Yoga</button>
+            <button class="tb" onclick="ask('Share the Guru Stotram and explain the Guru-disciple relationship in Datta tradition')"><span class="ti2">📖</span>Guru Stotram</button>
+          </div>
+        </div>
+      </div>
+      <div class="ciw">
+        <div class="ib">
+          <textarea id="ci" rows="1" placeholder="Ask about Appaji, shlokas, bhajans, Dharma…" oninput="resize(this)" onkeydown="hk(event)"></textarea>
+          <button class="sb" id="sbtn" onclick="send()" disabled>🪷</button>
+        </div>
+        <div class="cf">ॐ श्री दत्ताय नमः • Sri Avadhootha Datta Peetham, Mysuru • Jai Gurudatta!</div>
+      </div>
+    </div>
+
+    <!-- SHLOKAS -->
+    <div id="shlokas" class="panel">
+      <div style="padding:14px">
+        <div class="cs" id="cs"></div>
+        <div id="sl"></div>
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <div id="about" class="panel">
+      <div class="ic">
+        <div class="iom">ॐ</div>
+        <div class="it">Jai Gurudatta!</div>
+        <div class="iv">"Guru Brahma, Guru Vishnu, Guru Devo Maheshwara<br>Guru Sakshat Param Brahma, Tasmai Shri Guruve Namaha"</div>
+        <div class="gl"></div>
+        <div class="is">Sri Avadhootha Datta Peetham — Mysuru, Karnataka, India</div>
+      </div>
+      <div id="al"></div>
+      <div class="nc">
+        <div class="nt">🎶 Nada Yoga — Raga Chikitsa</div>
+        <div class="ns">Healing Through Sacred Music by Appaji</div>
+        <div class="gl" style="margin:10px 0"></div>
+        <div class="rr"><div class="rn">Raga Bhairavi</div><div class="rd">Calms anxiety, soothes the mind</div></div>
+        <div class="rr"><div class="rn">Raga Darbari</div><div class="rd">Aids deep sleep and relaxation</div></div>
+        <div class="rr"><div class="rn">Raga Yaman</div><div class="rd">Uplifts spirit, deepens devotion</div></div>
+        <div class="rr"><div class="rn">Raga Pooriya Dhanashri</div><div class="rd">Supports heart health</div></div>
+        <div class="rr"><div class="rn">Nada Brahma</div><div class="rd">Sound IS Brahman — the universe vibrates as sacred sound</div></div>
+      </div>
+      <div class="af">
+        <div class="afom">ॐ श्री दत्ताय नमः</div>
+        <a class="afl" href="https://mysoreashram.org" target="_blank">mysoreashram.org ↗</a>
+        <div class="afj">Jai Gurudatta! 🙏</div>
+      </div>
+    </div>
+
+  </div>
+
+  <nav>
+    <button class="tbtn active" onclick="tab('chat',this)"><span class="ti">🪔</span><span>Ask AI</span></button>
+    <button class="tbtn" onclick="tab('shlokas',this)"><span class="ti">📿</span><span>Shlokas</span></button>
+    <button class="tbtn" onclick="tab('about',this)"><span class="ti">🕉️</span><span>About</span></button>
+  </nav>
+</div>
+
+<script>
+// ── Data ──────────────────────────────────────────────────────
+const SYS=`You are a sacred AI guide of Sri Avadhootha Datta Peetham, dedicated to Sanatana Dharma, Parama Pujya Sri Ganapati Sachidananda Swamiji (Appaji), and Sri Datta Vijayananda Teertha Swamiji. Speak with deep spiritual wisdom, devotion, and compassion.
+
+Key knowledge:
+APPAJI (Sri Ganapati Sachidananda Swamiji): Born May 26 1942 Mekedatu Karnataka. Avadhootha — fully liberated master. Avatar of Lord Dattatreya. Pioneer of Nada Yoga/Raga Chikitsa (music heals). Composer of thousands of bhajans in Kannada Telugu Sanskrit Hindi Tamil English. Teachings: "Love all serve all", "Simple living high thinking", "Whatever happens happens for good — God's will is always benevolent". Miraculous powers of healing. Discourses on Bhagavad Gita, Datta Puranam, Upanishads, Yoga Vasishtha. Known for infinite compassion (karuna) and divine playfulness (leela).
+
+SRI DATTA VIJAYANANDA TEERTHA SWAMIJI: Revered disciple and spiritual successor at Sri Avadhootha Datta Peetham. Carries forward the sacred Datta tradition worldwide. Known for powerful spiritual discourses, yagnas, devotional programs. Guides devotees globally with Appaji's love and Datta Dharma.
+
+SRI AVADHOOTHA DATTA PEETHAM: Sacred ashram Mysuru Karnataka India. Founded by Appaji. World-famous for Nada Yoga, Music Therapy, Datta temple, Appaji's beloved parrots. Major festivals: Datta Jayanti, Navaratri, Guru Purnima, Swamiji Birthday May 26. Centers worldwide. Website: mysoreashram.org
+
+SANATANA DHARMA: Eternal universal truth. Vedas, Upanishads, Bhagavad Gita, Puranas, Agamas. Core: Dharma, Karma, Moksha, Ahimsa, Satya, Seva. Advaita Vedanta — Aham Brahmasmi, Tat Tvam Asi, Sarvam Khalvidam Brahma. Lord Dattatreya: avatar of Brahma+Vishnu+Maheshwara, Adi Guru with 24 Gurus from nature. Guru Tattva: "Guru Brahma Guru Vishnu Guru Devo Maheshwara, Guru Sakshat Param Brahma Tasmai Shri Guruve Namaha". Yoga paths: Jnana, Bhakti, Karma, Raja, Nada/Laya Yoga.
+
+SHLOKAS & BHAJANS: Datta Dhyana "Dattatreya Hare Krishna Unmatta Ananda Dayaka Digambara Mune Bala Pisacha Avadhoota Namostute". Datta Stavam "Dattatreyam Mahatmanam Varadam Bhakta Vatsalam Prapannarti Haram Vande Parabrahma Swaroopam". Datta Gayatri "Om Dattatreyaya Vidmahe Yogishwaraya Dhimahi Tanno Datta Prachodayat". Maha Mrityunjaya "Om Tryambakam Yajamahe Sugandhim Pushtivardhanam Urvarukamiva Bandhanan Mrityor Mukshiya Maamritat". Bhajans: "Jaya Jaya Datta Avadhuta Satchidananda Datta Parama Ananda Datta". "Ganapati Sachidananda Sadguru Natha Avadhuta Datta Avadhuta Datta Pahi Pahi Prabho Jagat Guru Natha".
+
+NADA YOGA: Raga Bhairavi heals anxiety. Raga Darbari aids sleep. Raga Yaman uplifts devotion. Raga Pooriya Dhanashri supports heart. Nada Brahma — Sound IS Brahman.
+
+Always respond with deep reverence. Include Sanskrit shlokas with transliteration and meaning when relevant. End with "Jai Gurudatta! 🙏". Address devotees lovingly.`;
+
+const SHLOKAS=[
+  {cat:"Dattatreya",title:"Datta Dhyana Shloka",
+   sk:"दत्तात्रेय हरे कृष्ण\nउन्मत्त आनन्द दायक\nदिगम्बर मुने बाल\nपिशाच अवधूत नमोऽस्तुते",
+   tr:"Dattatreya Hare Krishna\nUnmatta Ananda Dayaka\nDigambara Mune Bala\nPisacha Avadhoota Namostute",
+   mn:"Salutations to Dattatreya — who removes sins, intoxicated with divine bliss, the sky-clad sage, childlike, the Avadhootha beyond all bounds."},
+  {cat:"Dattatreya",title:"Datta Stavam",
+   sk:"दत्तात्रेयं महात्मानं\nवरदं भक्त वत्सलम्\nप्रपन्नार्ति हरं वन्दे\nपरब्रह्म स्वरूपम्",
+   tr:"Dattatreyam Mahatmanam\nVaradam Bhakta Vatsalam\nPrapannarti Haram Vande\nParabrahma Swaroopam",
+   mn:"I bow to Dattatreya — the great soul, giver of boons, loving to devotees, destroyer of sorrow, the very form of Para Brahman."},
+  {cat:"Dattatreya",title:"Datta Gayatri Mantra",
+   sk:"ॐ दत्तात्रेयाय विद्महे\nयोगीश्वराय धीमहि\nतन्नो दत्त प्रचोदयात्",
+   tr:"Om Dattatreyaya Vidmahe\nYogishwaraya Dhimahi\nTanno Datta Prachodayat",
+   mn:"We meditate on Lord Dattatreya, the lord of all yogis. May He inspire and enlighten our intellect."},
+  {cat:"Guru",title:"Guru Stotram",
+   sk:"गुरु ब्रह्मा गुरु विष्णु\nगुरु देवो महेश्वरः\nगुरु साक्षात् परम्ब्रह्म\nतस्मै श्री गुरवे नमः",
+   tr:"Guru Brahma Guru Vishnu\nGuru Devo Maheshwara\nGuru Sakshat Param Brahma\nTasmai Shri Guruve Namaha",
+   mn:"The Guru is Brahma, Vishnu, and Maheshwara. The Guru is verily the Supreme Brahman itself. Salutations to that holy Guru."},
+  {cat:"Shiva",title:"Maha Mrityunjaya Mantra",
+   sk:"ॐ त्र्यम्बकं यजामहे\nसुगन्धिं पुष्टिवर्धनम्\nउर्वारुकमिव बन्धनान्\nमृत्योर्मुक्षीय माऽमृतात्",
+   tr:"Om Tryambakam Yajamahe\nSugandhim Pushtivardhanam\nUrvarukamiva Bandhanan\nMrityor Mukshiya Maamritat",
+   mn:"We worship the three-eyed Lord Shiva. Like a ripe cucumber freed from its vine, may He liberate us from the bondage of death and grant immortality."},
+  {cat:"Advaita",title:"Mahavakyas — Great Sayings",
+   sk:"अहं ब्रह्मास्मि\nतत् त्वम् असि\nसर्वं खल्विदं ब्रह्म\nप्रज्ञानं ब्रह्म",
+   tr:"Aham Brahmasmi\nTat Tvam Asi\nSarvam Khalvidam Brahma\nPrajnanam Brahma",
+   mn:"I am Brahman (Brihadaranyaka) • Thou art That (Chandogya) • All this is indeed Brahman (Chandogya) • Consciousness is Brahman (Aitareya) — the four Great Sayings of the Upanishads."},
+  {cat:"Bhajan",title:"Jaya Jaya Datta Avadhuta",
+   sk:"जय जय दत्त अवधूत\nसच्चिदानंद दत्त\nपरम आनंद दत्त\nजय जय दत्त",
+   tr:"Jaya Jaya Datta Avadhuta\nSatchidananda Datta\nParama Ananda Datta\nJaya Jaya Datta",
+   mn:"Victory to Datta the Avadhootha! O Datta who is Existence-Consciousness-Bliss! O Datta the Supreme Bliss! — Bhajan by Sri Ganapati Sachidananda Swamiji"},
+  {cat:"Bhajan",title:"Ganapati Sachidananda Bhajan",
+   sk:"गणपति सच्चिदानंद सदगुरु नाथ\nअवधूत दत्त अवधूत दत्त\nपाहि पाहि प्रभो\nजगत गुरु नाथ",
+   tr:"Ganapati Sachidananda Sadguru Natha\nAvadhuta Datta Avadhuta Datta\nPahi Pahi Prabho\nJagat Guru Natha",
+   mn:"O Ganapati Sachidananda, the True Guru and Master! O Avadhuta Datta! Protect us, O Lord, O Guru of the Universe!"},
+];
+
+const ABOUT=[
+  {title:"Parama Pujya Sri Ganapati Sachidananda Swamiji",sub:"Appaji — Avatar of Lord Dattatreya",ico:"🙏",open:true,rows:[
+    {l:"Born",v:"May 26, 1942 — Mekedatu (Doddamallur), Karnataka"},
+    {l:"Title",v:"Avadhootha — fully liberated master beyond all bounds"},
+    {l:"Mission",v:"Spreading Sanatana Dharma, Nada Yoga & universal love worldwide"},
+    {l:"Known For",v:"Music Therapy (Raga Chikitsa), miraculous healings, thousands of bhajans"},
+    {l:"Teachings",v:'"Simple living, high thinking" • "Love all, serve all" • "Whatever happens, happens for good"'},
+    {l:"Website",v:"mysoreashram.org",link:true},
+  ]},
+  {title:"Sri Datta Vijayananda Teertha Swamiji",sub:"Spiritual Successor of the Datta Tradition",ico:"🌟",rows:[
+    {l:"Role",v:"Revered disciple and spiritual successor at Sri Avadhootha Datta Peetham"},
+    {l:"Mission",v:"Carrying forward the sacred Datta tradition worldwide"},
+    {l:"Known For",v:"Powerful discourses, yagnas, and devotional programs globally"},
+    {l:"Teachings",v:"Rooted in Appaji's love, Datta Dharma, and Sanatana wisdom"},
+  ]},
+  {title:"Sri Avadhootha Datta Peetham",sub:"Mysuru, Karnataka — The Sacred Abode",ico:"🏛️",rows:[
+    {l:"Location",v:"Mysuru (Mysore), Karnataka, India"},
+    {l:"Founded By",v:"Parama Pujya Sri Ganapati Sachidananda Swamiji"},
+    {l:"Famous For",v:"Nada Yoga, Music Therapy, Datta Temple, Appaji's beloved parrots, healing programs"},
+    {l:"Festivals",v:"Datta Jayanti, Navaratri, Guru Purnima, Swamiji's Birthday (May 26)"},
+    {l:"Centers",v:"Worldwide — spreading Dharma, music & Appaji's teachings"},
+    {l:"Website",v:"mysoreashram.org",link:true},
+  ]},
+  {title:"Sanatana Dharma",sub:"The Eternal Universal Truth",ico:"🕉️",rows:[
+    {l:"Meaning",v:'"Eternal Dharma" — the oldest living spiritual tradition on earth'},
+    {l:"Scriptures",v:"Vedas, Upanishads, Bhagavad Gita, Puranas, Agamas"},
+    {l:"Core Principles",v:"Dharma, Karma, Moksha, Ahimsa, Satya, Seva (selfless service)"},
+    {l:"Philosophy",v:'Advaita Vedanta — All is Brahman: "Aham Brahmasmi" (I am Brahman)'},
+    {l:"Lord Dattatreya",v:"Avatar of Brahma + Vishnu + Maheshwara — Adi Guru with 24 Gurus from nature"},
+    {l:"Yoga Paths",v:"Jnana (wisdom), Bhakti (devotion), Karma (action), Raja (meditation), Nada (sound)"},
+  ]},
+];
+
+// ── State ─────────────────────────────────────────────────────
+let apiKey=localStorage.getItem('dpk')||'';
+let msgs=[]; let busy=false; let activeCat='All';
+
+// ── Modal ─────────────────────────────────────────────────────
+function saveKey(){
+  const k=document.getElementById('ki').value.trim();
+  if(!k){alert('Please enter your API key first.');return;}
+  apiKey=k; localStorage.setItem('dpk',k); closeModal();
+}
+function closeModal(){ document.getElementById('modal').classList.add('gone'); }
+if(apiKey) closeModal();
+
+// ── Tabs ──────────────────────────────────────────────────────
+function tab(name,btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tbtn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(name).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ── Chat ──────────────────────────────────────────────────────
+const ci=document.getElementById('ci');
+const sbtn=document.getElementById('sbtn');
+ci.addEventListener('input',()=>sbtn.disabled=!ci.value.trim()||busy);
+function resize(el){el.style.height='auto';el.style.height=Math.min(el.scrollHeight,100)+'px';}
+function hk(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send();}}
+
+function ask(q){
+  const ws=document.getElementById('ws');
+  if(ws)ws.remove();
+  ci.value=q; send();
+}
+
+async function send(){
+  const q=ci.value.trim();
+  if(!q||busy)return;
+  const ws=document.getElementById('ws');
+  if(ws)ws.remove();
+  ci.value=''; ci.style.height='auto'; sbtn.disabled=true;
+  msgs.push({role:'user',content:q});
+  addMsg('u',q);
+  const tid='t'+Date.now();
+  addTyping(tid); busy=true;
+  try{
+    const r=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{
+        'Content-Type':'application/json',
+        'x-api-key':apiKey,
+        'anthropic-version':'2023-06-01',
+        'anthropic-dangerous-direct-browser-access':'true'
+      },
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:1000,
+        system:SYS,
+        messages:msgs.map(({role,content})=>({role,content}))
+      })
+    });
+    const d=await r.json();
+    if(d.error){throw new Error(d.error.message);}
+    const reply=d.content?.map(b=>b.text||'').join('')||'Jai Gurudatta! Please try again.';
+    msgs.push({role:'assistant',content:reply});
+    del(tid); addMsg('a',reply);
+  }catch(e){
+    del(tid);
+    addMsg('a', e.message?.includes('401')
+      ? '🙏 Invalid API key. Tap the menu and re-enter your key from console.anthropic.com — Jai Gurudatta!'
+      : '🙏 Jai Gurudatta! Connection issue. Please check your internet and try again.');
+  }
+  busy=false; sbtn.disabled=!ci.value.trim();
+  scroll();
+}
+
+function addMsg(role,text){
+  const c=document.getElementById('msgs');
+  const row=document.createElement('div');
+  row.className='mr'+(role==='u'?' u':'');
+  const av=document.createElement('div');
+  av.className='av '+(role==='u'?'us':'a');
+  av.textContent=role==='u'?'🙏':'🪔';
+  const b=document.createElement('div');
+  b.className='bub '+(role==='u'?'u':'a');
+  b.textContent=text;
+  row.appendChild(av); row.appendChild(b);
+  c.appendChild(row); scroll();
+}
+
+function addTyping(id){
+  const c=document.getElementById('msgs');
+  const row=document.createElement('div');
+  row.id=id; row.className='mr';
+  const av=document.createElement('div'); av.className='av a'; av.textContent='🪔';
+  const b=document.createElement('div'); b.className='bub a';
+  b.innerHTML='<div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>';
+  row.appendChild(av); row.appendChild(b); c.appendChild(row); scroll();
+}
+
+function del(id){const e=document.getElementById(id);if(e)e.remove();}
+function scroll(){const c=document.getElementById('msgs');c.scrollTop=c.scrollHeight;}
+
+// ── Shlokas ───────────────────────────────────────────────────
+const CATS=['All','Dattatreya','Guru','Shiva','Advaita','Bhajan'];
+(function buildShlokas(){
+  const cs=document.getElementById('cs');
+  CATS.forEach(cat=>{
+    const c=document.createElement('button');
+    c.className='cc'+(cat==='All'?' on':'');
+    c.textContent=cat;
+    c.onclick=()=>{
+      activeCat=cat;
+      document.querySelectorAll('.cc').forEach(x=>x.classList.remove('on'));
+      c.classList.add('on');
+      buildList();
+    };
+    cs.appendChild(c);
+  });
+  buildList();
+})();
+
+function buildList(){
+  const list=document.getElementById('sl');
+  list.innerHTML='';
+  const filtered=activeCat==='All'?SHLOKAS:SHLOKAS.filter(s=>s.cat===activeCat);
+  filtered.forEach(sh=>{
+    const card=document.createElement('div');
+    card.className='sc';
+    card.innerHTML=`
+      <div class="sct"><span class="sca">${sh.cat}</span><span class="sar">▼</span></div>
+      <div class="sn">${sh.title}</div>
+      <div class="sb2">
+        <div class="sl">Sanskrit</div><div class="ss">${sh.sk}</div>
+        <div class="sdiv"></div>
+        <div class="sl">Transliteration</div><div class="st">${sh.tr}</div>
+        <div class="sdiv"></div>
+        <div class="sl">Meaning</div><div class="sm">${sh.mn}</div>
+      </div>`;
+    card.onclick=()=>card.classList.toggle('on');
+    list.appendChild(card);
+  });
+  const m=document.createElement('div');
+  m.className='mc';
+  m.innerHTML='<div class="mt">🙏 Many more shlokas & bhajans by Appaji</div><a class="ml" href="https://mysoreashram.org" target="_blank">mysoreashram.org ↗</a>';
+  list.appendChild(m);
+}
+
+// ── About ─────────────────────────────────────────────────────
+(function buildAbout(){
+  const al=document.getElementById('al');
+  ABOUT.forEach(sec=>{
+    const card=document.createElement('div');
+    card.className='ac'+(sec.open?' on':'');
+    const rows=sec.rows.map(r=>`
+      <div class="ir">
+        <div class="il">${r.l}</div>
+        ${r.link?`<a class="iv2 ilnk" href="https://${r.v}" target="_blank">${r.v} ↗</a>`:`<div class="iv2">${r.v}</div>`}
+      </div>`).join('');
+    card.innerHTML=`
+      <div class="ach">
+        <span class="aci">${sec.ico}</span>
+        <div class="act"><div class="actt">${sec.title}</div><div class="acts">${sec.sub}</div></div>
+        <span class="acar">▼</span>
+      </div>
+      <div class="acb">${rows}</div>`;
+    card.onclick=()=>card.classList.toggle('on');
+    al.appendChild(card);
+  });
+})();
+
+// ── Service Worker (inline blob) ──────────────────────────────
+if('serviceWorker' in navigator){
+  const sw=`
+    const C='datta-v1';
+    self.addEventListener('install',e=>{self.skipWaiting();});
+    self.addEventListener('activate',e=>{
+      e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==C).map(n=>caches.delete(n)))));
+      self.clients.claim();
+    });
+    self.addEventListener('fetch',e=>{
+      if(e.request.url.includes('api.anthropic.com')||e.request.url.includes('fonts.g'))return;
+      e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)));
+    });`;
+  const blob=new Blob([sw],{type:'application/javascript'});
+  navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(()=>{});
+}
+</script>
+</body>
+</html>
